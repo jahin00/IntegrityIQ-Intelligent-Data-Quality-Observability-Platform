@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# IntegrityIQ runtime state — metadata store, never commit user data
+integrityiq_history.db
+*.db
+runs/
+output/
+exports/
+
+# Secrets / local config
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

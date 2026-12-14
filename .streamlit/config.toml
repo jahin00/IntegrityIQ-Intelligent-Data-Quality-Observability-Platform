@@ -1,0 +1,25 @@
+# IntegrityIQ — LIGHT theme by default (v8.0 Phase 2).
+# The in-app Theme toggle (sidebar) switches Light/Dark at runtime via CSS
+# and persists the choice in app_settings; this file sets the base palette
+# Streamlit's own widgets (including data grids) start from, so grids stay
+# readable in both modes.
+[theme]
+base = "light"
+primaryColor = "#2563EB"
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0F172A"
+font = "sans serif"
+
+[server]
+maxUploadSize = 500
+# Local-first: bind loopback only, never the LAN (Phase 5 hardening).
+address = "127.0.0.1"
+port = 8501
+
+[browser]
+gatherUsageStats = false
+
+# Software mode: minimal toolbar so the app reads as a product, not a dev tool.
+[client]
+toolbarMode = "minimal"

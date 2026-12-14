@@ -1,238 +1,323 @@
-# IntegrityIQ
+# IntegrityIQ — a local-first data-quality gate
 
-> **An intelligent data quality and observability platform for messy tabular and relational data.**
+**IntegrityIQ decides whether a dataset is fit to publish, shows why, helps
+fix it safely, and issues a certificate.** Upload a CSV/Excel file and it runs
+the full operation a business data team runs — intake, profiling, a quality
+gate, an issue register with owners and SLAs, remediation that refuses to
+invent values, quarantine, certification with tamper-evident evidence, and
+monitoring over time — then hands the certified data to **Aislewise**,
+its retail module (Retail & E-commerce Business Intelligence Platform),
+— star schema,
+MySQL 8.0 checks and Power BI DAX. Everything runs on your machine; raw rows
+never leave it.
 
-**Detect → quantify → explain → prioritize → gate → monitor**
+**Python · pandas · Streamlit · Plotly · SQLite · MySQL 8.0 (generated SQL) ·
+Power BI (DAX + warehouse packs)** · v8.0.0
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-dashboard-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
-[![Tests](https://img.shields.io/badge/tests-22%20passing-16a34a)](https://docs.pytest.org/)
-[![License](https://img.shields.io/badge/license-MIT-64748b)](LICENSE)
+![Home / Run Center](docs/img/01-home.png)
+![Gate & Issues — score, gate, dimension scorecard](docs/img/02-gate-issues.png)
+![Remediation — current → suggested, verify-first](docs/img/03-remediation.png)
+![Certification — quarantine split and certificate](docs/img/04-certification.png)
 
-## Why this project?
+> Screenshots are captured by the maintainer — see
+> [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) for the shot list. Until then
+> these image links are placeholders.
 
-Data-quality work is rarely just "find the nulls." A useful analyst needs to answer:
+## Why it exists
 
-- **What is wrong?**
-- **How much data is affected?**
-- **What evidence supports the finding?**
-- **Could the change be legitimate?**
-- **What should be investigated next?**
-- **Did quality deteriorate compared with the previous batch?**
+Most portfolio "data cleaning" projects delete rows and call the result clean.
+IntegrityIQ is built around the opposite discipline:
 
-This project turns those questions into a repeatable workflow combining deterministic rules, statistical tests, SQL integrity checks, unsupervised ML, data contracts, quality gates, reporting, and historical monitoring.
+- **Score = health, Gate = policy.** A dataset can score 97.89/100 and still
+  **FAIL** publishing because one Critical issue (a negative price) blocks it.
+  An average must never hide a financial error.
+- **Verify-first, never invent.** Safe fixes (trim whitespace, standardise
+  `dhaka`/`DHAKA` → `Dhaka`, median/mode fills with reasons, exact duplicates)
+  auto-apply with a full decision log and undo. A missing name, email or date
+  is **never fabricated** — it is routed to a human with the reason stated.
+- **Evidence, not assertions.** Every run is registered by SHA-256, every
+  certificate carries a ruleset hash and a per-file evidence manifest, and
+  detection accuracy is *measured* (seeded-defect benchmark) rather than
+  claimed.
 
-## Demo at a glance
+## Key capabilities
 
-The included dirty retail dataset intentionally contains realistic quality failures:
+- **Intake & profiling** — CSV/Excel, hardened intake (BOM/cp1252, duplicate
+  headers, Bangla numerals, `৳`/`Tk`/`BDT` amounts, +880 mobile recognition,
+  day-first date toggle), type + semantic detection, auto-detected KPIs with
+  formula/source/confidence, deep analytics (distribution shape, entropy,
+  concentration/HHI, correlations, missing-data structure).
+- **Rules & contract** — formal catalogue **DQ-001…DQ-016** (definition,
+  severity, owner, SLA, fix policy, tunable threshold, enable/disable),
+  persisted across restarts with a rule-change audit log; master-list
+  referential checks (DQ-015, paste or upload); freshness (DQ-016); a
+  **data contract** (JSON/YAML) drafted from a known-good file and enforced
+  at intake — a renamed column fails by name. **Multi-table checks** across
+  up to 5 tables: PK uniqueness, FK orphans (composite keys; NULL FK counted
+  separately, never an orphan), dimension fan-out, header-vs-lines
+  reconciliation — each with its MySQL twin query.
+- **Gate & issues** — five-dimension scorecard (completeness, validity,
+  uniqueness, consistency, timeliness; counts sum to the headline issue
+  count), % of records affected, and a durable **issue register**
+  (open → acknowledged → in progress → resolved / accepted-risk-with-note,
+  SLA due dates, overdue flags, auto-resolve/reopen across runs).
+- **Fix** — Remediation (`current → suggested` + reason + owner for every bad
+  value), Missing Data column-wise/row-wise/editable with per-column
+  downloads, verify-first approval with a user-confirmed value, decision log
+  with **undo last / undo all** restoring the original cell-for-cell, and
+  Audit Replay (before/after diff before anything is applied).
+- **Certify & publish** — quarantine with per-row reason codes and an
+  asserted reconciliation invariant (**source = certified + quarantined**,
+  rows and value); certification record (UUID, dataset + ruleset hashes,
+  30-day expiry, CERTIFIED / CONDITIONALLY_CERTIFIED / REJECTED —
+  acceptance can never bypass a Critical; SUPERSEDED/INVALIDATED if data or
+  rules change); standalone HTML report; Certification Evidence Pack ZIP
+  with `manifest.json` SHA-256 hashes. **Aislewise** (the retail module of
+  IntegrityIQ — Retail & E-commerce Business Intelligence Platform): churn tiers
+  and revenue at risk, declining regions, seasonality index, channel ROI
+  (only when ad spend exists), inventory months-of-cover — over a star
+  schema with measured grain, surrogate keys, Unknown member and
+  source-to-warehouse reconciliation (zero unexplained). MySQL 8.0 pack
+  (DDL, checks, reviewed UPDATE templates) and Power BI starter/warehouse
+  packs (DAX measures, metric dictionary, data dictionary).
+- **Monitor** — SQLite run history, score trend, new/recurring/resolved
+  signatures, PSI data-drift advisory, baseline-file comparison.
+- **Story & AI** — deterministic offline narrative (no key, no network), or
+  OpenAI / Grok / Ollama over an **aggregate-only insight pack** — raw rows
+  are never sent, the exact payload is previewable before any call, and a
+  number verifier flags any figure in the AI text that cannot be traced to
+  the pack. Keys are read at runtime and never saved.
+- **Headless CLI** — the same pipeline for scheduling, with scheduler-grade
+  exit codes (below).
 
-| Metric | Demo result |
-|---|---:|
-| Records | **5,012** |
-| Columns | **11** |
-| Consolidated findings | **24** |
-| Critical / High findings | **8** |
-| Data quality score | **85.09 / 100** |
-| Quality gate | **FAIL** |
+## Pipeline
 
-> The score is a project-specific transparent metric, not a universal industry standard. Statistical shifts and ML anomalies are investigation signals, not automatic proof of bad data.
+```mermaid
+flowchart LR
+    A[Intake<br/>upload + contract] --> B[Profile<br/>types, KPIs]
+    B --> C[Rules<br/>DQ-001…016]
+    C --> D{Quality gate<br/>any Critical?}
+    D -->|FAIL| E[Issue register<br/>owner + SLA]
+    E --> F[Fix<br/>safe auto / verify-first]
+    F --> G[Re-validate]
+    G --> D
+    D -->|PASS / WARNINGS| H[Quarantine split<br/>certified vs held]
+    H --> I[Certificate<br/>+ evidence pack]
+    I --> J[Publish<br/>star schema · MySQL · DAX]
+    J --> K[Monitor<br/>history · drift]
+    K -.next file.-> A
+```
+
+The eight app screens follow this order: **Home → Intake & Profile →
+Rules & Contract → Gate & Issues → Fix → Certify & Publish → Monitor →
+Reports & Settings**, with a persistent status strip (dataset + version,
+score, gate badge, Critical count, % records affected, next-best-action).
+
+## Quickstart
+
+### Windows (desktop-app mode, works offline after first run)
+
+1. Double-click **`Launch IntegrityIQ.bat`** — first run creates a private
+   environment and installs dependencies (internet once); later runs are
+   fully offline. The app opens in its own window (Edge/Chrome app mode),
+   bound to `127.0.0.1:8501`.
+2. **`Make Desktop Shortcut.bat`** puts an IntegrityIQ icon on the Desktop.
+3. **`Stop IntegrityIQ.bat`** shuts the background engine down.
+4. In the sidebar pick **Messy orders sample** or **Retail sample**, or
+   upload your own CSV/Excel.
+
+### Terminal (any OS)
+
+```bash
+cd integrityiq-complete
+python -m venv .venv && .venv/bin/pip install -r requirements.txt   # Windows: .venv\Scripts\pip
+.venv/bin/streamlit run app.py
+```
+
+### Headless CLI (scheduling / CI)
+
+```bash
+python cli.py run --input orders.csv [--contract contract.json] [--out reports/]
+python cli.py contract --input orders.csv --out contract.json   # or .yaml
+python cli.py --version
+```
+
+Exit codes: **0** PASS / PASS WITH WARNINGS · **1** FAIL (or Critical
+contract violation) · **2** INCOMPLETE (a rule itself errored — an unchecked
+dataset never passes) or input error. On the bundled messy sample the CLI
+reproduces **97.89 / 116 issues / FAIL** and exits **1**.
+
+## Sample results (measured, reproducible)
+
+Bundled messy-orders sample (203 rows, defects planted on purpose):
+
+| Measure | Value |
+|---|---|
+| Quality score | **97.89 / 100** |
+| Issues detected | **116** (4 Critical, 62 High, 29 Medium, 21 Low) |
+| Gate | **FAIL** — blocked by Critical issues |
+| Records affected | 86 / 203 = **42.4%** |
+| After safe fixes | score **99.11**, 116 → **78** issues (all verify-first), 40 changes logged |
+| Quarantine split | **199 certified / 4 quarantined**; 71,185.35 of 3,247,325.36 held (**2.19%**) |
+| Revenue as-is vs trusted | 3,247,325.36 vs 2,447,564.64 (−24.6%); leader Sylhet 692,412.79 (22.3%, standardised groups) |
+
+Bundled Aislewise retail sample (4,589 orders, 2025, planted patterns):
+revenue **13,366,403.41** over 4,454 live orders (135 cancelled excluded,
+reconciliation unexplained = 0), **70** high-churn customers,
+**1,434,842.93** revenue at risk, Sylhet **−31.0%** (last 3m vs prior 3m),
+December seasonality index **118**, channel ROI Website 1,475% / WhatsApp
+640% / Facebook 289%.
+
+Proof artefacts (regenerate any time):
+
+| Proof | Result | How |
+|---|---|---|
+| Seeded-defect benchmark | **precision 0.9431, recall 1.0000** (680 TP, 41 FP, 0 FN; 11 detector types at 1.0/1.0) | `python benchmark.py` → [BENCHMARK.md](BENCHMARK.md) |
+| SQL parity | **32 executed comparisons, 32 matched, 0 mismatched** (SQLite twin — *not* live MySQL, stated in the report) | `python parity.py` → [PARITY.md](PARITY.md) |
+| Performance | full analysis 10k rows **3.59s**, 50k **16.95s**, 100k **33.32s** (build VM, best of 2; your laptop will differ) | `python perf_benchmark.py` |
+| Tests | **92 checks**, all passing (below) | six suites |
+
+## Rules catalogue (summary)
+
+| ID | Rule | Severity | Fix policy |
+|---|---|---|---|
+| DQ-001 | Required values present | High | mixed |
+| DQ-002 | Values parse as their detected type | High | verify-first |
+| DQ-003 | Email addresses are well-formed | Medium | mixed |
+| DQ-004 | Business-positive fields are never negative | **Critical** | verify-first |
+| DQ-005 | Quantity at least 1 on a transaction line | High | verify-first |
+| DQ-006 | Values inside the normal range (IQR) | Medium | verify-first |
+| DQ-007 | No future-dated records | High | verify-first |
+| DQ-008 | No stray whitespace in categories | Low | safe |
+| DQ-009 | One written form per category | Low | safe |
+| DQ-010 | Cross-field arithmetic holds (total = price × qty) | High | verify-first |
+| DQ-011 | End date not before start date | **Critical** | verify-first |
+| DQ-012 | No unexplained timeline silence | Medium | verify-first |
+| DQ-013 | No exact duplicate records | High | safe |
+| DQ-014 | Identifier values are unique | High | verify-first |
+| DQ-015 | Foreign keys exist in their master list | High | verify-first |
+| DQ-016 | Data is fresh (newest record within max age) | High | verify-first |
+
+Each rule also carries an owner role, SLA (Critical 4h · High 24h · Medium
+72h · Low 1 week) and a tunable tolerated-failure threshold. Disabling a
+rule removes it from the rule pass-rate, never from the evidence, and never
+changes the headline score or gate.
+
+## Data contract example
+
+Drafted from a known-good file (`python cli.py contract …`), reviewed by a
+human, then enforced on future files. Contracts are data only — nothing in
+them is executed.
+
+```yaml
+contract: messy_orders
+version: 1
+dataset:
+  grain: one row per record (confirm and edit)
+schema:
+  required_columns: [order_id, customer_name, email, city, category,
+                     product_price, quantity, total_amount, order_date,
+                     payment_method]
+  columns:
+    order_id:      {type: numeric,     nullable: false, min: 1001.0, max: 1200.0}
+    email:         {type: email,       nullable: true}
+    product_price: {type: numeric,     nullable: true}
+    order_date:    {type: date,        nullable: true}
+    # …one entry per column
+gate:
+  block_on: [critical]
+  min_score: 95.0
+```
+
+A missing/renamed required column is a **Critical violation named
+explicitly**, with a schema diff (added / missing / type-changed).
+
+## How it differs from Great Expectations / Soda / dbt / Monte Carlo
+
+Honestly: those are mature specialist products and IntegrityIQ does not
+replace any of them. Great Expectations and Soda are code/YAML-first
+validation frameworks for engineering pipelines; dbt tests transformations
+inside a warehouse; Monte Carlo is a hosted observability platform.
+IntegrityIQ borrows their core ideas — expectation-style rules, data
+contracts, store-failures quarantine, freshness/volume/schema monitoring —
+and packages them as **one local, no-code, end-to-end workbench** a data
+analyst can run on a laptop against a file, including the parts those tools
+leave to you: remediation with approval/undo, quarantine with reason codes,
+certification evidence, and the BI handoff (star schema, MySQL, DAX). No
+cloud account, no warehouse, no raw data leaving the machine.
 
 ## Architecture
 
-![System architecture](docs/assets/architecture.svg)
+Modular monolith, engine separated from UI so the CLI and tests drive the
+same code as the app. Full detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## What the platform checks
-
-| Layer | Examples |
-|---|---|
-| **Profiling** | nulls, duplicates, dtypes, cardinality, summary statistics |
-| **Rules** | ranges, allowed categories, dates, required fields |
-| **Statistics** | IQR, Z-score, KS test, chi-square, PSI |
-| **ML** | Isolation Forest for multivariate anomaly detection |
-| **SQL** | universal ingestion, schema profiling, duplicates, nulls, candidate keys, category variants, plus configured relational checks |
-| **Governance** | data contracts and configurable quality gates |
-| **Issue intelligence** | severity, priority, evidence, impact, next investigation |
-| **Monitoring** | historical runs, batch comparison, quality trends |
-| **Delivery** | Streamlit dashboard, exports, Pytest, GitHub Actions, Docker |
-
-## A real investigation looks like this
-
-```text
-Incoming batch
-      ↓
-Contract + profiling
-      ↓
-24 consolidated findings
-      ↓
-8 Critical/High findings
-      ↓
-Evidence + affected records
-      ↓
-Quality score: 85.09
-      ↓
-Gate: FAIL
-      ↓
-Investigation report
-      ↓
-Historical monitoring
+```
+app.py            Streamlit UI — 8 workflow screens, status strip
+cli.py            headless run/contract, exit codes
+dq_engine.py      profiling, scorecard, detection, fixes, MySQL generation
+quality_ops.py    DQ-001…016 rules, quarantine, audit replay, drift, metric dictionary
+governance.py     gate states, issue register, decision log, certification, HTML report
+store.py          SQLite store: dataset registry/versioning, rule config, audit
+contract.py       data contracts (JSON/YAML), validation, schema diff
+relational.py     multi-table checks + MySQL twins, planted-defect demo bundle
+retail_intel.py   Aislewise retail BI, star schema, reconciliation, DAX
+intake.py         hardened file intake (shared app + CLI)
+exports.py        formula-injection-safe CSV/Excel
+ai_story.py       aggregate insight pack, providers, number verifier, offline fallback
+workflow.py       navigation map, dimension scorecard, next-best-action
+benchmark.py · parity.py · perf_benchmark.py   proof artefacts
 ```
 
-Example finding:
+Runtime state lives in `integrityiq_history.db` beside the app (SQLite,
+metadata/schema/hashes only — **never your rows**; delete it to reset).
+The app binds `127.0.0.1` only, usage stats off, exports neutralise
+spreadsheet formula injection, generated SQL quotes identifiers so a hostile
+column header stays inert, and AI keys are read at runtime and never saved.
 
-```text
-Issue: Duplicate transaction identifiers
-Severity: High
-Priority: P1
-Evidence: multiple records share the same transaction_id
-Potential impact: transaction-level aggregation may be double-counted
-Next investigation: check upstream ingestion/deduplication logic
-```
+## Testing
 
-## Quick start
-
-### Local
+92 known-outcome checks across six suites — run any or all:
 
 ```bash
-python -m venv .venv
-
-# Windows
-.venv\Scripts\activate
-
-# macOS/Linux
-source .venv/bin/activate
-
-pip install -r requirements.txt
+python test_validation_suite.py   #  8 — corrupted-dataset proof + sample regression
+python test_phase1.py             # 12 — persistence, versioning, contracts, CLI
+python test_phase2.py             #  9 — nav map, scorecard, records-affected
+python test_phase3.py             # 18 — register lifecycle, undo, certification, INCOMPLETE
+python test_phase4.py             # 17 — planted multi-table defects, warehouse reconciliation
+python test_phase5.py             # 28 — benchmark floors, parity, intake, security
 ```
 
-Generate the included demo assets:
+Verified on pandas 2.1 and 3.1. The messy-sample regression
+(**97.89 / 116 / FAIL / 199-4 / 2.19% / 78 verify-first / 99.11**) and the
+Aislewise retail numbers above are locked by these suites.
 
-```bash
-python src/utils/generate_dirty_data.py
-python src/utils/generate_sql_demo.py
-python -m src.monitoring_demo
-```
+## Limitations (stated, not hidden)
 
-Launch the application:
+- **Single headline dataset** at a time; cross-table integrity is checked in
+  the Multi-Table bundle (≤5 tables), not by joining the headline analysis.
+- **SQL is generated, parity-executed on a SQLite twin** — a live MySQL run
+  is the final proof and is not claimed. UPDATE templates are review-only by
+  design; nothing writes back to a database automatically.
+- **No .pbix is generated** (programmatic .pbix is fragile). The warehouse
+  pack + DAX + [docs/PBIX_GUIDE.md](docs/PBIX_GUIDE.md) are the handoff; the
+  report itself is hand-built in Power BI Desktop.
+- **Benchmark is synthetic** separated defects; overlapping real-world
+  defects can mask each other. It is not a real-file accuracy claim.
+- Median/mode fills are *suggestions with reasons*, not truth. Performance
+  is comfortable to ~50k rows interactively (warns above; headless CLI or
+  sample mode above 100k).
+- Local single-user tool: no auth, RBAC, cloud hosting or scheduling daemon
+  (schedule `cli.py` with Task Scheduler/cron). AI live calls need your own
+  key or a local Ollama; the offline narrative needs neither.
 
-```bash
-streamlit run app/streamlit_app.py
-```
+## Docs
 
-Open `http://localhost:8501`.
+- [docs/CASE_STUDY.md](docs/CASE_STUDY.md) — problem, decisions, measured results
+- [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) — 2-minute and 7-minute walkthroughs
+- [HOW-TO-DEMO.md](HOW-TO-DEMO.md) — interview talk track + honest answers
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/PBIX_GUIDE.md](docs/PBIX_GUIDE.md) · [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) · [docs/CV_BULLETS.md](docs/CV_BULLETS.md)
+- [BENCHMARK.md](BENCHMARK.md) · [PARITY.md](PARITY.md) · [CHANGELOG.md](CHANGELOG.md)
 
-### Universal SQL workspace
+## Licence
 
-The SQL Monitoring workspace is not limited to the included retail schema. You can upload:
-
-- SQLite databases (`.db`, `.sqlite`, `.sqlite3`)
-- CSV files
-- Excel files (`.xlsx`, `.xls`)
-
-CSV/Excel inputs are materialized into a temporary SQLite workspace automatically. IntegrityIQ then runs schema profiling, missing/blank checks, exact-duplicate detection, candidate-identifier heuristics, and category-normalization checks without requiring a predefined business schema. Dataset-specific relational rules remain optional and are applied when a matching contract exists.
-
-This lets the same SQL workflow handle customer data, transactions, healthcare tables, survey files, operational exports, or other messy tabular datasets.
-
-### Docker
-
-```bash
-docker compose up --build
-```
-
-Then open `http://localhost:8501`.
-
-### Tests
-
-```bash
-pytest -q
-```
-
-Expected baseline:
-
-```text
-18 passed
-```
-
-## Recommended demo flow
-
-For a 3–5 minute portfolio walkthrough:
-
-1. **Overview**: show the 85.09 quality score and the Critical/High count.
-2. **Investigation Report**: open one high-priority issue and explain the evidence.
-3. **Statistical Detection**: show how a distribution shift is measured, not simply labeled.
-4. **SQL Monitoring**: demonstrate duplicate keys, orphan rows, or reconciliation failures.
-5. **Data Contract**: show why the dirty batch fails the quality gate.
-6. **Monitoring & Trends**: show how quality changes across batches.
-
-Full walkthrough: [`docs/demo_walkthrough.md`](docs/demo_walkthrough.md)
-
-## Project structure
-
-```text
-ai-data-quality-detective/
-├── app/                    # Streamlit application
-├── data/                   # demo data and monitoring assets
-├── docs/                   # architecture, case study, deployment, interview material
-├── portfolio/              # recruiter-facing artifacts
-├── src/
-│   ├── anomaly/            # Isolation Forest
-│   ├── ingestion/          # CSV / Excel loaders
-│   ├── monitoring/         # batch history and comparisons
-│   ├── profiling/          # rule + statistical detectors
-│   ├── reporting/          # issue intelligence and reports
-│   ├── scoring/            # quality scorecard
-│   ├── sql/                # relational checks
-│   └── utils/              # demo-data generation
-├── tests/                  # automated tests
-├── .github/workflows/      # CI quality checks
-├── data_contract.yaml      # schema + quality gate policy
-└── config.yaml             # detector configuration
-```
-
-## Engineering choices worth discussing
-
-### Rules vs. ML
-
-Known business constraints are explicit rules. Isolation Forest is reserved for unusual multivariate patterns. That keeps the system explainable and avoids labeling every unusual observation as an error.
-
-### Statistical shifts
-
-KS/chi-square and PSI compare a reference distribution with a current batch. A statistically significant shift can be legitimate, so the application reports it as investigation evidence rather than a verdict.
-
-### Data contracts
-
-Schema expectations and business constraints live in YAML. The same engine can therefore be configured for another dataset without rewriting the detectors.
-
-### Quality gates
-
-The pipeline converts evidence into a repeatable **PASS / WARNING / FAIL** decision using configurable thresholds and contract violations.
-
-## Documentation
-
-- [`docs/assets/architecture.svg`](docs/assets/architecture.svg) — system architecture
-- [`docs/case_study.md`](docs/case_study.md) — end-to-end retail incident
-- [`docs/demo_walkthrough.md`](docs/demo_walkthrough.md) — presentation sequence
-- [`docs/interview_guide.md`](docs/interview_guide.md) — likely interview questions
-- [`docs/deployment.md`](docs/deployment.md) — Docker and deployment notes
-- [`docs/cv_bullets.md`](docs/cv_bullets.md) — CV-ready wording
-- [`portfolio/project_summary.md`](portfolio/project_summary.md) — recruiter-facing summary
-- [`portfolio/github_description.md`](portfolio/github_description.md) — repository description / About text
-
-## CV version
-
-**AI Data Quality Detective | Python, Pandas, SQL, Statistics, Streamlit, Scikit-learn**
-
-- Built an automated data-quality investigation platform for CSV, Excel, and SQLite sources, detecting completeness, validity, uniqueness, category/date anomalies, distribution shifts, contract violations, and multivariate anomalies.
-- Designed a transparent five-dimension quality scorecard and PASS/WARNING/FAIL gate with record-level evidence, severity prioritization, impact context, investigation recommendations, and historical batch monitoring.
-- Combined SQL integrity checks, IQR/Z-score, KS, chi-square, PSI, and Isolation Forest in a Streamlit dashboard with automated tests, GitHub Actions CI, Docker support, and exportable investigation reports (CSV, Markdown, and branded PDF).
-
-## Limitations and next improvements
-
-This repository is intentionally production-inspired rather than a claim of a full enterprise data-observability stack. A production rollout would typically add a managed warehouse, orchestration, authentication/authorization, persistent monitoring storage, alerting, and stronger data lineage.
-
-## License
-
-MIT. See [`LICENSE`](LICENSE).
-
-
-### Universal SQL workspace
-IntegrityIQ can materialize the active dataset or any CSV/Excel file into a fresh SQLite workspace, inspect arbitrary SQLite databases, and run schema-agnostic SQL quality checks without assuming customers/orders/products tables. See `docs/universal_sql.md`.
+MIT — see [LICENSE](LICENSE). Copyright © 2026 Jahin Ahnaf Tasin.

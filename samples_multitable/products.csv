@@ -1,0 +1,22 @@
+product_id,product_name,category,unit_price
+P001,Product 001,Grocery,125.0
+P002,Product 002,Electronics,150.0
+P003,Product 003,Beauty & Care,175.0
+P004,Product 004,Household,200.0
+P005,Product 005,Grocery,225.0
+P006,Product 006,Electronics,250.0
+P007,Product 007,Beauty & Care,275.0
+P008,Product 008,Household,300.0
+P009,Product 009,Grocery,325.0
+P010,Product 010,Electronics,350.0
+P011,Product 011,Beauty & Care,375.0
+P012,Product 012,Household,400.0
+P013,Product 013,Grocery,425.0
+P014,Product 014,Electronics,450.0
+P015,Product 015,Beauty & Care,475.0
+P016,Product 016,Household,500.0
+P017,Product 017,Grocery,525.0
+P018,Product 018,Electronics,550.0
+P019,Product 019,Beauty & Care,575.0
+P020,Product 020,Household,600.0
+P005,Product 005 (duplicate master row),Grocery,225.0

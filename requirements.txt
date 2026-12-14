@@ -1,9 +1,9 @@
-pandas
-numpy
-scipy
-scikit-learn
-streamlit
-openpyxl
-sqlalchemy
-pyyaml
-matplotlib
+# IntegrityIQ v8.0.0 — tested with pandas 2.1 and 3.1, Streamlit 1.68.
+streamlit>=1.37,<2
+pandas>=2.0,<4
+numpy>=1.26,<3
+plotly>=5.22,<7
+openpyxl>=3.1,<4
+sqlalchemy>=2.0,<3
+pymysql>=1.1,<2
+pyyaml>=6.0,<7

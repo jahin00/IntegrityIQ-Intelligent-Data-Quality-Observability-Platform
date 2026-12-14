@@ -1,0 +1,204 @@
+order_id,customer_name,email,city,category,product_price,quantity,total_amount,order_date,payment_method
+1001,Nusrat Jahan,customer1@example.com,Chattogram,Electronics,395.08,3,1185.24,2026-03-24,bKash
+1002,Rahim Uddin,customer2@example.com,dhaka,Pharmacy,878.12,4,3512.48,2026-02-07,Card
+1003,Nusrat Jahan,customer3@example.com,Cumilla,Pharmacy,4895.75,5,24478.75,2026-09-14,Card
+1004,Karim Islam,customer4@example.com,Cumilla,Furniture,4796.27,1,4796.27,2026-07-11,Cash on Delivery
+1005,Fatema Akter,customer5@example.com,Dhaka,Clothing,1879.45,3,5638.35,2026-07-04,Cash on Delivery
+1006,Mim Akter,customer6@example.com,Sylhet,Groceries,4909.06,1,4909.06,2027-03-15,bKash
+1007,,customer7@example.com,Sylhet, Pharmacy ,2486.79,5,12433.95,2026-04-23,bKash
+1008,Fatema Akter,customer8@example.com,Chattogram,Electronics,5357.85,3,16073.55,2026-02-13,Cash on Delivery
+1009,Karim Islam,customer9@example.com,Khulna,Furniture,5158.34,3,15475.02,2026-06-07,Cash on Delivery
+1010,,customer10@example.com,Cumilla,Electronics,4951.22,2,9902.44,2026-04-06,Nagad
+1011,Nusrat Jahan,customer11@example.com,Cumilla,Furniture,2305.59,5,11527.95,2026-06-27,bKash
+1012,Arif Chowdhury,customer12@example.com,khulna,Clothing,-999.0,3,19830.18,2026-02-07,Cash on Delivery
+1013,Mim Akter,customer13@example.com,Chattogram,Clothing,5312.42,4,21249.68,2026-05-05,Card
+1014,Arif Chowdhury,customer14@example.com,Sylhet,Pharmacy,4404.02,5,22020.1,2026-07-12,Card
+1015,Rahim Uddin,customer15@example.com,Dhaka,Clothing,,1,4174.31,2026-03-21,Card
+1016,Arif Chowdhury,customer16@example.com,Sylhet,Furniture,4851.99,4,19407.96,2026-08-17,Cash on Delivery
+1017,Fatema Akter,customer17@example.com,Cumilla,Pharmacy,6914.08,1,6914.08,2026-09-25,Cash on Delivery
+1018,,customer18@example.com,Rajshahi,Groceries,1070.11,4,4280.44,2026-01-24,Cash on Delivery
+1019,Fatema Akter,customer19@example.com,Cumilla,Pharmacy,6143.31,5,30716.55,2026-05-27,Card
+1020,Sabbir Rahman,customer20@example.com,Sylhet,Clothing,,2,6233.06,2026-01-20,Cash on Delivery
+1021,,customer21@example.com,Chattogram,Furniture,351.92,3,1055.76,2027-03-15,bKash
+1022,Sabbir Rahman,customer22@example.com,Chattogram,Electronics,5908.88,1,5908.88,2026-03-22,Nagad
+1023,Priya Das,customer23@example.com,Rajshahi,Pharmacy,1487.99,0,7439.95,2026-04-18,Card
+1024,Mim Akter,customer24@example.com,Sylhet,Groceries,free,3,9936.42,2026-08-04,Card
+1025,Priya Das,customer25@example.com,Sylhet,Clothing,699.4,1,699.4,2026-04-19,Card
+1026,Nusrat Jahan,customer26@example.com,Dhaka,Electronics,753.75,1,753.75,2026-01-28,Cash on Delivery
+1027,Mim Akter,customer27@example.com,Chattogram,Electronics,4210.42,3,12631.26,2026-09-05,Nagad
+1028,Nusrat Jahan,customer28@example.com,Dhaka,Clothing,6320.03,4,25280.12,2026-02-22,Nagad
+1029,Rahim Uddin,customer29@example.com,Cumilla,Groceries,3503.91,4,14015.64,2026-02-02,Nagad
+1030,Nusrat Jahan,customer30@example.com,N/A,Groceries,6444.62,1,6444.62,,Nagad
+1031,Mim Akter,customer31@example.com,Chattogram,Clothing,,3,10472.04,2026-02-15,bKash
+1032,Rahim Uddin,customer32@example.com,Dhaka,Electronics,5286.73,5,26433.65,2026-04-06,Nagad
+1033,Rahim Uddin,,Chattogram,Furniture,3954.6,4,15818.4,2026-07-01,Nagad
+1034,Tanvir Hasan,customer34@example.com,Rajshahi,Groceries,7426.84,4,29707.36,2026-09-22,Nagad
+1035,Rahim Uddin,customer35@example.com,Sylhet,Clothing,1681.2,2,3362.4,2026-09-02,Cash on Delivery
+1036,Sabbir Rahman,customer36@example.com,Sylhet,Electronics,591.11,4,2364.44,2026-03-02,bKash
+1037,Nusrat Jahan,customer37@example.com,Rajshahi,Clothing,734.47,1,734.47,2026-02-19,Card
+1038,Fatema Akter,customer38@example.com,Rajshahi,Pharmacy,4837.25,5,24186.25,2026-10-19,Cash on Delivery
+1039,Nusrat Jahan,customer39@example.com,Khulna,Groceries,1793.22,3,5379.66,2026-07-05,Cash on Delivery
+1040,Rahim Uddin,customer40@example.com,Rajshahi,Furniture,2666.18,1,2666.18,2026-10-19,bKash
+1041,Tanvir Hasan,customer41@example.com,Chattogram,Electronics,4393.55,5,21967.75,2026-06-03,-
+1042,Sabbir Rahman,customer42@example.com,Cumilla,Groceries,2422.9,4,9691.6,2026-05-20,bKash
+1043,Karim Islam,customer43@example.com,Khulna,Pharmacy,2535.15,1,2535.15,2026-02-04,Card
+1044,Sharmin Sultana,customer44@example.com,Chattogram,Groceries,2397.7,2,4795.4,2026-05-17,Nagad
+1045,Fatema Akter,customer45@example.com,Cumilla,Groceries,7261.62,1,7261.62,2026-07-27,Cash on Delivery
+1046,,customer46@example.com,Chattogram,Electronics,227.66,2,455.32,2026-08-18,Nagad
+1047,Karim Islam,customer47@example.com,Sylhet,Pharmacy,275.42,1,275.42,2026-01-27,Cash on Delivery
+1048,Karim Islam,customer48@example.com,Dhaka,Pharmacy,4509.7,4,18038.8,2026-05-12,bKash
+1049,Fatema Akter,customer49@example.com,Khulna,Groceries,1838.6,2,3677.2,,Nagad
+1050,Karim Islam,customer50@example.com,Chattogram,Pharmacy,6045.93,2,12091.86,2026-07-01,Card
+1051,Nusrat Jahan,customer51@example.com,Khulna,Groceries,6302.61,4,25210.44,2026-03-26,bKash
+1052,Nusrat Jahan,customer52@example.com,Chattogram,Furniture,7002.9,4,28011.6,2026-08-12,-
+1053,,customer53@example.com,Khulna,Clothing,1938.8,2,3877.6,2027-03-15,bKash
+1054,Arif Chowdhury,customer54@example.com,Cumilla,Groceries,2938.94,5,14694.7,2026-09-11,bKash
+1055,Karim Islam,not-an-email,Sylhet,Electronics,7040.9,3,21122.7,2026-05-02,bKash
+1056,Arif Chowdhury,customer56@example.com,Sylhet,Pharmacy,3589.6,3,10768.8,2026-09-04,Nagad
+1057,Arif Chowdhury,customer57@example.com,Dhaka,Pharmacy,1682.61,1,1682.61,2026-09-26,Card
+1058,Priya Das,customer58@example.com,Khulna,Groceries,3564.12,3,10692.36,2026-02-24,Cash on Delivery
+1059,Sharmin Sultana,customer59@example.com,Rajshahi,Pharmacy,2612.42,4,10449.68,2026-05-18,Card
+1060,Karim Islam,customer60@example.com,Sylhet,Clothing,3479.48,4,13917.92,2027-03-15,Nagad
+1061,Tanvir Hasan,not-an-email,Chattogram,Pharmacy,6703.06,3,20109.18,2026-07-26,Cash on Delivery
+1062,Sabbir Rahman,customer62@example.com,rajshahi,Furniture,3645.93,2,7291.86,2026-03-22,bKash
+1063,Sharmin Sultana,customer63@example.com,Dhaka,Groceries,4220.53,5,21102.65,2026-04-22,Cash on Delivery
+1064,Rahim Uddin,customer64@example.com,Dhaka,Clothing,6491.19,2,12982.38,2026-04-16,bKash
+1065,Nusrat Jahan,customer65@example.com,Cumilla,Furniture,3432.64,5,17163.2,2026-07-16,Nagad
+1066,Fatema Akter,customer66@example.com,Rajshahi,Clothing,1351.06,1,13510.599999999999,2026-04-06,Nagad
+1067,Mim Akter,customer67@example.com,Chattogram,Electronics,4547.77,1,4547.77,2026-08-22,Cash on Delivery
+1068,Arif Chowdhury,customer68@example.com,Sylhet,Furniture,4978.69,5,248934.5,2026-08-06,Nagad
+1069,Tanvir Hasan,customer69@example.com,Sylhet,Furniture,2221.69,2,4443.38,2026-08-21,Card
+1070,Nusrat Jahan,customer70@example.com,Khulna,Groceries,3631.01,3,108930.3,2026-06-11,bKash
+1071,Karim Islam,customer71@example.com,Cumilla,Clothing,1376.48,4,5505.92,2026-04-03,Nagad
+1072,Arif Chowdhury,customer72@example.com,Dhaka,Furniture,2780.87,4,11123.48,2026-04-27,Nagad
+1073,Rahim Uddin,customer73@example.com,Sylhet,Furniture,,5,36288.7,2026-07-16,bKash
+1074,Arif Chowdhury,customer74@example.com,Sylhet,Groceries,2529.18,4,10116.72,2026-09-26,Card
+1075,Mim Akter,customer75@example.com,Dhaka,Furniture,1911.49,4,7645.96,2026-07-11,Nagad
+1076,Priya Das,,Sylhet,Clothing,6755.94,2,13511.88,2026-01-13,bKash
+1077,Mim Akter,customer77@example.com,Chattogram,Electronics,5213.45,2,10426.9,2026-01-09,Nagad
+1078,Sharmin Sultana,customer78@example.com,Rajshahi, Groceries ,,3,5552.85,2026-05-25,Nagad
+1079,Rahim Uddin,,Cumilla,Groceries,6712.31,4,26849.24,2026-09-02,Cash on Delivery
+1080,Rahim Uddin,customer80@example.com,Chattogram,Clothing,5271.12,1,5271.12,2026-04-27,bKash
+1081,Mim Akter,customer81@example.com,Cumilla,Pharmacy,1388.58,2,2777.16,2026-02-19,Card
+1082,Karim Islam,customer82@example.com,Sylhet,Furniture,5655.83,3,16967.49,2026-10-24,bKash
+1083,Priya Das,customer83@example.com,Dhaka,Clothing,7724.82,1,7724.82,2026-05-19,Nagad
+1084,Fatema Akter,customer84@example.com,Sylhet,Furniture,7543.47,2,15086.94,2026-04-04,Cash on Delivery
+1085,Rahim Uddin,not-an-email,Khulna,Pharmacy,6483.12,5,32415.6,2026-09-14,Cash on Delivery
+1086,Rahim Uddin,customer86@example.com,Rajshahi,Electronics,4146.49,3,12439.47,2026-08-04,Nagad
+1087,Karim Islam,customer87@example.com,Rajshahi,Groceries,5157.56,0,20630.24,2026-03-24,Cash on Delivery
+1088,Mim Akter,customer88@example.com,Rajshahi,Pharmacy,6503.95,5,32519.75,2026-07-27,Cash on Delivery
+1089,Tanvir Hasan,customer89@example.com,rajshahi,Groceries,6843.36,1,6843.36,2026-04-25,Nagad
+1090,Sharmin Sultana,customer90@example.com,Dhaka,Pharmacy,4960.59,4,19842.36,2026-08-28,Cash on Delivery
+1091,Tanvir Hasan,customer91@example.com,khulna,Clothing,4002.89,3,12008.67,2026-05-20,Cash on Delivery
+1092,,,Chattogram,Pharmacy,279.18,2,558.36,2026-07-16,Card
+1093,Mim Akter,customer93@example.com,Dhaka,Furniture,5238.04,4,20952.16,2026-02-10,Card
+1094,Priya Das,customer94@example.com,Khulna,Furniture,5595.94,3,16787.82,2026-08-18,Cash on Delivery
+1095,Sharmin Sultana,customer95@example.com,Khulna,Furniture,7973.73,5,39868.65,2026-08-09,Cash on Delivery
+1096,Sharmin Sultana,customer96@example.com,Dhaka,Groceries,1998.2,2,3996.4,2026-09-25,Card
+1097,Tanvir Hasan,customer97@example.com,Cumilla,Clothing,1887.8,4,7551.2,2026-10-25,Cash on Delivery
+1098,Nusrat Jahan,customer98@example.com,Khulna,Electronics,,3,20083.5,2026-03-10,bKash
+1099,Rahim Uddin,,Sylhet,Pharmacy,1187.35,1,1187.35,2026-05-23,Card
+1100,Priya Das,customer100@example.com,khulna,Furniture,1000.18,1,1000.18,2026-08-16,Nagad
+1101,Tanvir Hasan,customer101@example.com,Rajshahi,Groceries,1638.04,1,1638.04,2026-02-27,bKash
+1102,Rahim Uddin,customer102@example.com,Chattogram,Furniture,4035.62,5,20178.1,,Cash on Delivery
+1103,Sabbir Rahman,customer103@example.com,Rajshahi,Electronics,7952.56,1,7952.56,2026-10-20,Card
+1104,Tanvir Hasan,customer104@example.com,Sylhet,Pharmacy,3166.95,4,12667.8,2026-07-10,bKash
+1105,Nusrat Jahan,customer105@example.com,Cumilla,Pharmacy,7688.85,1,7688.85,2026-04-09,bKash
+1106,Fatema Akter,customer106@example.com,Chattogram,Clothing,2070.95,5,10354.75,2026-01-14,Nagad
+1107,Nusrat Jahan,customer107@example.com,Khulna,Pharmacy,3865.32,1,3865.32,2026-05-23,Nagad
+1108,Priya Das,customer108@example.com,Cumilla,Electronics,5561.6,3,16684.8,2026-04-14,bKash
+1109,Tanvir Hasan,customer109@example.com,Chattogram,Pharmacy,1953.51,2,3907.02,2026-02-02,Card
+1110,Tanvir Hasan,not-an-email,Rajshahi,Groceries,4841.34,5,24206.7,,Cash on Delivery
+1111,Sabbir Rahman,customer111@example.com,Rajshahi,Furniture,7552.87,5,37764.35,2026-08-03,bKash
+1112,Tanvir Hasan,customer112@example.com,dhaka,Furniture,5929.36,5,29646.8,2026-02-08,bKash
+1113,Mim Akter,customer113@example.com,N/A,Groceries,4694.73,2,9389.46,2026-08-09,Card
+1114,Fatema Akter,customer114@example.com,Rajshahi,Pharmacy,3599.9,4,14399.6,2026-06-14,Cash on Delivery
+1115,Sharmin Sultana,customer115@example.com,Rajshahi,Groceries,5427.04,2,10854.08,2026-08-10,Nagad
+1116,Sharmin Sultana,customer116@example.com,Khulna,Pharmacy,486.24,1,486.24,2026-06-04,Nagad
+1117,Sabbir Rahman,customer117@example.com,Rajshahi,Pharmacy,6634.43,1,6634.43,2026-07-02,Card
+1118,Mim Akter,customer118@example.com,Dhaka,Pharmacy,3021.88,4,12087.52,2026-04-09,Card
+1119,Fatema Akter,customer119@example.com,Dhaka,Groceries,-999.0,4,14469.24,2026-10-26,Card
+1120,Sabbir Rahman,customer120@example.com,Rajshahi, Clothing ,,1,2623.85,2026-02-08,bKash
+1121,Mim Akter,customer121@example.com,Cumilla,Furniture,7587.07,0,15174.14,2026-05-17,Cash on Delivery
+1122,Nusrat Jahan,customer122@example.com,Rajshahi,Furniture,6710.85,4,26843.4,2026-09-05,Nagad
+1123,Karim Islam,customer123@example.com,Dhaka, Clothing ,7390.57,5,36952.85,2026-05-25,Nagad
+1124,Tanvir Hasan,customer124@example.com,dhaka,Groceries,7487.14,5,37435.7,2026-05-24,Cash on Delivery
+1125,Karim Islam,,Rajshahi,Pharmacy,4723.4,4,18893.6,2026-09-16,Cash on Delivery
+1126,Arif Chowdhury,customer126@example.com,Rajshahi,Groceries,4504.96,5,22524.8,,Card
+1127,Arif Chowdhury,customer127@example.com,Dhaka,Clothing,4660.02,2,9320.04,2026-06-24,Nagad
+1128,Mim Akter,customer128@example.com,Dhaka,Furniture,3211.41,2,6422.82,2026-03-17,Cash on Delivery
+1129,Fatema Akter,customer129@example.com,sylhet,Electronics,7018.68,4,28074.72,2026-08-01,Card
+1130,,customer130@example.com,Rajshahi,Furniture,6993.28,2,13986.56,2026-05-11,Nagad
+1131,Arif Chowdhury,customer131@example.com,Khulna,Electronics,6843.77,5,34218.85,2026-08-28,bKash
+1132,Nusrat Jahan,customer132@example.com,Cumilla,Pharmacy,733.68,3,2201.04,2026-02-14,bKash
+1133,Rahim Uddin,customer133@example.com,Dhaka,Electronics,3660.69,3,10982.07,2026-06-26,bKash
+1134,Karim Islam,customer134@example.com,Chattogram,Groceries,2996.01,4,11984.04,2026-09-14,Card
+1135,Arif Chowdhury,customer135@example.com,Sylhet,Clothing,1565.54,5,7827.7,2026-04-16,Card
+1136,Mim Akter,customer136@example.com,Khulna,Clothing,3796.97,3,11390.91,2026-01-26,Nagad
+1137,Fatema Akter,customer137@example.com,Rajshahi,Groceries,5485.36,2,10970.72,2026-06-19,Cash on Delivery
+1138,Tanvir Hasan,customer138@example.com,Chattogram,Furniture,5584.45,4,22337.8,2026-07-28,Nagad
+1139,Sharmin Sultana,customer139@example.com,Sylhet,Electronics,2050.2,5,10251.0,2026-05-23,Cash on Delivery
+1140,Tanvir Hasan,customer140@example.com,Dhaka,Electronics,7827.97,4,31311.88,2026-10-28,-
+1141,Nusrat Jahan,not-an-email,Sylhet,Pharmacy,6012.34,3,18037.02,2026-06-08,Card
+1142,Fatema Akter,customer142@example.com,Cumilla,Pharmacy,2154.89,2,4309.78,2026-01-10,Nagad
+1143,Fatema Akter,customer143@example.com,Khulna,Electronics,4720.68,2,9441.36,2026-06-24,Nagad
+1144,Sharmin Sultana,customer144@example.com,Sylhet,Clothing,1766.2,5,8831.0,2026-09-09,Card
+1145,,,Cumilla,Groceries,7329.58,4,29318.32,2026-06-26,bKash
+1146,Nusrat Jahan,customer146@example.com,Cumilla,Furniture,7710.57,2,15421.14,2026-07-28,Cash on Delivery
+1147,Tanvir Hasan,customer147@example.com,Sylhet,Electronics,6367.32,1,6367.32,2026-02-15,Cash on Delivery
+1148,Fatema Akter,customer148@example.com,Cumilla,Groceries,4759.57,3,14278.71,2026-04-16,bKash
+1149,Sharmin Sultana,customer149@example.com,Sylhet, Pharmacy ,7097.03,5,35485.15,2026-04-21,bKash
+1150,Arif Chowdhury,customer150@example.com,Dhaka, Furniture ,-999.0,3,21879.66,2026-03-02,bKash
+1151,Fatema Akter,customer151@example.com,Chattogram,Groceries,7968.23,1,7968.23,2026-09-05,Nagad
+1152,Arif Chowdhury,customer152@example.com,Sylhet, Furniture ,3093.89,5,15469.45,2026-03-14,bKash
+1153,Rahim Uddin,customer153@example.com,Cumilla,Furniture,-999.0,3,15006.27,2026-06-07,Nagad
+1154,Fatema Akter,customer154@example.com,Cumilla,Furniture,7614.33,3,22842.99,2026-06-18,Cash on Delivery
+1155,Fatema Akter,customer155@example.com,Rajshahi, Electronics ,3305.49,2,6610.98,2026-02-22,Card
+1156,Sharmin Sultana,customer156@example.com,Chattogram,Pharmacy,7774.53,1,7774.53,2026-03-26,Card
+1157,Nusrat Jahan,not-an-email,Sylhet,Electronics,6672.58,5,33362.9,2026-04-27,Card
+1158,Rahim Uddin,,Khulna,Groceries,6240.07,5,31200.35,2026-03-05,Cash on Delivery
+1159,Karim Islam,customer159@example.com,Dhaka,Clothing,1057.43,1,1057.43,2026-06-26,Card
+1160,Tanvir Hasan,customer160@example.com,Dhaka,Pharmacy,2725.42,2,5450.84,2026-03-24,Nagad
+1161,Mim Akter,customer161@example.com,Rajshahi,Pharmacy,1086.46,1,1086.46,2026-06-17,bKash
+1162,Rahim Uddin,customer162@example.com,Cumilla,Furniture,4129.94,5,206497.0,2026-09-10,Nagad
+1163,Arif Chowdhury,customer163@example.com,Rajshahi,Electronics,674.44,4,2697.76,2026-02-16,Nagad
+1164,Priya Das,,Chattogram,Electronics,7214.28,3,21642.84,2026-02-05,Cash on Delivery
+1165,Sharmin Sultana,customer165@example.com,Rajshahi,Pharmacy,5138.0,5,25690.0,2026-10-17,Cash on Delivery
+1166,Fatema Akter,customer166@example.com,Cumilla,Furniture,4143.3,4,16573.2,2026-02-28,Card
+1167,Arif Chowdhury,customer167@example.com,Khulna,Furniture,3722.13,2,7444.26,2026-08-13,Nagad
+1168,Tanvir Hasan,customer168@example.com,Khulna,Electronics,2637.88,3,7913.64,2026-03-22,Nagad
+1169,Fatema Akter,customer169@example.com,Rajshahi,Electronics,911.55,1,911.55,2026-02-24,Cash on Delivery
+1170,Sabbir Rahman,customer170@example.com,Sylhet,Clothing,4539.69,5,22698.45,2026-06-22,bKash
+1171,Rahim Uddin,,Khulna,Furniture,2958.07,4,11832.28,2026-10-10,Cash on Delivery
+1172,Karim Islam,customer172@example.com,Cumilla,Electronics,4707.76,2,9415.52,2026-08-08,bKash
+1173,Fatema Akter,customer173@example.com,Khulna,Groceries,free,3,20381.73,2026-10-08,Nagad
+1174,Priya Das,customer174@example.com,Cumilla,Pharmacy,7801.46,5,39007.3,2026-09-01,Cash on Delivery
+1175,Sharmin Sultana,customer175@example.com,Khulna,Electronics,1607.25,3,4821.75,32/13/2026,Card
+1176,Karim Islam,customer176@example.com,cumilla,Pharmacy,5327.29,1,5327.29,2026-01-03,Card
+1177,Karim Islam,,Khulna,Furniture,3474.69,3,10424.07,2026-05-24,Cash on Delivery
+1178,Karim Islam,customer178@example.com,chattogram,Pharmacy,4850.55,1,4850.55,2026-10-02,bKash
+1179,Mim Akter,customer179@example.com,Sylhet,Groceries,3656.28,4,14625.12,2026-08-14,Cash on Delivery
+1180,Sharmin Sultana,customer180@example.com,Rajshahi,Clothing,6088.56,1,6088.56,2026-02-10,Nagad
+1181,Nusrat Jahan,customer181@example.com,Rajshahi,Pharmacy,5403.63,1,5403.63,2026-10-02,bKash
+1182,Karim Islam,customer182@example.com,Khulna,Clothing,2551.07,2,5102.14,2026-05-11,bKash
+1183,Karim Islam,customer183@example.com,N/A,Electronics,free,4,16318.44,2026-07-18,Card
+1184,,customer184@example.com,Rajshahi,Pharmacy,4558.04,3,13674.12,2026-01-14,bKash
+1185,Priya Das,customer185@example.com,Rajshahi,Furniture,7385.07,3,22155.21,2026-10-13,Nagad
+1186,Sharmin Sultana,customer186@example.com,Chattogram,Groceries,1098.35,1,1098.35,2026-10-15,Cash on Delivery
+1187,Nusrat Jahan,customer187@example.com,Rajshahi,Electronics,3606.35,1,3606.35,2026-10-13,bKash
+1188,Nusrat Jahan,customer188@example.com,khulna,Furniture,6990.09,3,20970.27,2026-03-03,bKash
+1189,Sharmin Sultana,customer189@example.com,Cumilla,Pharmacy,,3,12532.89,2026-03-08,bKash
+1190,Priya Das,,Chattogram,Clothing,2196.55,2,4393.1,2026-02-06,Nagad
+1191,Mim Akter,customer191@example.com,Cumilla,Furniture,6084.68,5,30423.4,,Cash on Delivery
+1192,Mim Akter,customer192@example.com,rajshahi,Groceries,1377.47,1,1377.47,2026-05-26,Cash on Delivery
+1193,Fatema Akter,customer193@example.com,Khulna,Pharmacy,638.14,5,3190.7,2026-08-15,bKash
+1194,Fatema Akter,customer194@example.com,N/A,Electronics,3076.15,3,92284.5,2026-02-20,Nagad
+1195,Mim Akter,customer195@example.com,Sylhet,Furniture,4726.57,1,4726.57,2026-04-11,Nagad
+1196,Mim Akter,customer196@example.com,Dhaka,Pharmacy,1376.72,1,1376.72,2026-06-23,bKash
+1197,Nusrat Jahan,customer197@example.com,Cumilla,Pharmacy,5239.79,1,5239.79,,Card
+1198,Arif Chowdhury,customer198@example.com,Rajshahi,Groceries,3108.25,3,9324.75,,-
+1199,Sabbir Rahman,customer199@example.com,Cumilla,Groceries,,1,714.11,2027-03-15,Cash on Delivery
+1200,Fatema Akter,customer200@example.com,n/a,Pharmacy,7011.58,3,21034.74,2026-03-12,Cash on Delivery
+1011,Nusrat Jahan,customer11@example.com,Cumilla,Furniture,2305.59,5,11527.95,2026-06-27,bKash
+1051,Nusrat Jahan,customer51@example.com,Khulna,Groceries,6302.61,4,25210.44,2026-03-26,bKash
+1121,Mim Akter,customer121@example.com,Cumilla,Furniture,7587.07,0,15174.14,2026-05-17,Cash on Delivery
